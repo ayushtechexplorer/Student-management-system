@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Edit Student: {{ student.first_name }} {{ student.last_name }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Student ID:</label>
+                {{ form.student_id }}
+            </div>
+            <div class="form-group">
+                <label>First Name:</label>
+                {{ form.first_name }}
+            </div>
+            <div class="form-group">
+                <label>Last Name:</label>
+                {{ form.last_name }}
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                {{ form.email }}
+            </div>
+            <div class="form-group">
+                <label>Phone:</label>
+                {{ form.phone }}
+            </div>
+            <div class="form-group">
+                <label>Date of Birth:</label>
+                {{ form.date_of_birth }}
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Address:</label>
+            {{ form.address }}
+        </div>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Course:</label>
+                {{ form.course }}
+            </div>
+            <div class="form-group">
+                <label>Year:</label>
+                {{ form.year }}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-warning" style="width: 100%;">Update Student</button>
+    </form>
+    <p style="margin-top: 15px; text-align: center;">
+        <a href="{% url 'student_list' %}">Back to Student List</a>
+    </p>
+</div>
+{% endblock %}

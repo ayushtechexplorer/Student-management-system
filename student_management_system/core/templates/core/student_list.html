@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Student List</h2>
+        <a href="{% url 'add_student' %}" class="btn btn-success">Add New Student</a>
+    </div>
+
+    {% if students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.student_id }}</td>
+                    <td>{{ student.first_name }} {{ student.last_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.course|default:"-" }}</td>
+                    <td>{{ student.year|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'view_student' student.id %}" class="btn" style="padding: 5px 10px; font-size: 12px;">View</a>
+                        <a href="{% url 'edit_student' student.id %}" class="btn btn-warning" style="padding: 5px 10px; font-size: 12px;">Edit</a>
+                        <a href="{% url 'delete_student' student.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align: center; padding: 30px;">No students found. <a href="{% url 'add_student' %}">Add your first student</a></p>
+    {% endif %}
+</div>
+{% endblock %}
